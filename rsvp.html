@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você vai participar? — votação ao vivo · Senac RJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F47114; --orange-2:#FF8A3D; --orange-dark:#C9560B;
+    --navy:#14233F; --navy-2:#1E3358; --ink:#20232A; --soft:#FBF4ED;
+    --pos:#1F9D5B; --neg:#D6453D;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --head:"Archivo","Inter",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:var(--sans); color:var(--ink); background:var(--soft); line-height:1.6; margin:0; min-height:100vh;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 1rem 4rem;}
+  h1,h2{font-family:var(--head); color:var(--navy); letter-spacing:-.015em; margin:0;}
+
+  .hero{
+    background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
+    color:#fff; text-align:center; padding:2.4rem 1.5rem 2rem; border-radius:0 0 26px 26px;
+    box-shadow:0 14px 32px rgba(20,35,63,.18);
+  }
+  .hero .logo{background:#fff; display:inline-block; padding:.55rem .9rem; border-radius:13px; box-shadow:0 8px 20px rgba(0,0,0,.18); margin-bottom:.85rem;}
+  .hero .logo img{width:200px; max-width:58vw; display:block;}
+  .hero h1{color:#fff; font-size:1.85rem; line-height:1.1;}
+  .hero .ev{margin-top:.35rem; font-size:.98rem; opacity:.96;}
+
+  .card{background:#fff; border:1px solid #ECE3DA; border-radius:16px; padding:1.4rem; margin-top:1.4rem; box-shadow:0 4px 16px rgba(20,35,63,.07);}
+  .card h2{font-size:1.05rem; color:var(--orange-dark); margin-bottom:.7rem;}
+
+  .totais{display:grid; grid-template-columns:1fr 1fr; gap:.8rem;}
+  .tot{border-radius:14px; padding:1.1rem; text-align:center; color:#fff;}
+  .tot.sim{background:var(--pos);} .tot.nao{background:var(--neg);}
+  .tot .n{font-family:var(--head); font-weight:900; font-size:2.6rem; line-height:1;}
+  .tot .l{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; opacity:.95; margin-top:.3rem;}
+
+  .bar{display:flex; height:14px; border-radius:8px; overflow:hidden; margin:1rem 0 .5rem; background:#eee;}
+  .bar i{display:block; height:100%; transition:width .4s;}
+  .meta{font-size:.82rem; color:#6b6b6b; text-align:center;}
+  .meta a{color:var(--orange-dark); font-weight:600; cursor:pointer;}
+
+  .choice{display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-top:.2rem;}
+  .opt{border:2px solid #e4dccf; border-radius:14px; padding:1.1rem .8rem; text-align:center; cursor:pointer; font-family:var(--head); font-weight:800; color:var(--navy-2); transition:all .12s; user-select:none; background:#fff;}
+  .opt .em{display:block; font-size:1.6rem; margin-bottom:.25rem;}
+  .opt:hover{border-color:var(--orange); transform:translateY(-1px);}
+  .opt:disabled{opacity:.5; cursor:not-allowed;}
+  .opt.sim:hover{border-color:var(--pos);} .opt.nao:hover{border-color:var(--neg);}
+
+  .thanks{display:none; text-align:center; padding:.4rem 0;}
+  .thanks .big{font-family:var(--head); font-weight:800; font-size:1.1rem; color:var(--navy);}
+  .thanks .sub{font-size:.86rem; color:#6b6b6b; margin-top:.2rem;}
+  .err{display:none; font-size:.85rem; color:var(--neg); text-align:center; margin-top:.6rem;}
+  footer{text-align:center; color:#6b6b6b; font-size:.78rem; margin-top:1.6rem;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo"><img src="images/logo-senac-websummit.png" alt="Senac RJ"></div>
+  <h1>Você vai participar?</h1>
+  <div class="ev" id="evento">—</div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Resultados ao vivo</h2>
+    <div class="totais">
+      <div class="tot sim"><div class="n" id="nSim">–</div><div class="l">Sim</div></div>
+      <div class="tot nao"><div class="n" id="nNao">–</div><div class="l">Não</div></div>
+    </div>
+    <div class="bar"><i id="barSim" style="width:50%;background:var(--pos)"></i><i id="barNao" style="width:50%;background:var(--neg)"></i></div>
+    <div class="meta"><span id="total">— respostas</span> · <a id="atualizar">atualizar</a></div>
+  </div>
+
+  <div class="card">
+    <h2 id="tituloVoto">Sua resposta</h2>
+    <div class="choice" id="botoes">
+      <button class="opt sim" id="btnSim"><span class="em">✅</span>Sim, vou participar</button>
+      <button class="opt nao" id="btnNao"><span class="em">❌</span>Não vou participar</button>
+    </div>
+    <div class="thanks" id="thanks">
+      <div class="big" id="thanksMsg">Obrigado pela resposta! 🎉</div>
+      <div class="sub">Já contabilizamos seu voto nos totais acima.</div>
+    </div>
+    <div class="err" id="err">Não foi possível registrar agora. Verifique a conexão e tente de novo.</div>
+  </div>
+
+  <footer>Votação anônima de presença · Senac RJ</footer>
+</div>
+
+<script>
+(function(){
+  /* ===== EDITE AQUI ===== */
+  var EVENTO = "Cápsula Vibe Coding para Instrutores";
+  var NS     = "vibecodingsenac-rsvp-2026-q7m4";  // troque o sufixo para "zerar" e começar uma nova votação
+  /* ====================== */
+
+  var BASE = "https://abacus.jasoncameron.dev";
+  var $ = function(id){ return document.getElementById(id); };
+  $("evento").textContent = EVENTO;
+
+  function getCount(key){
+    return fetch(BASE + "/get/" + NS + "/" + key)
+      .then(function(r){ return r.ok ? r.json() : {value:0}; })
+      .then(function(j){ return (j && typeof j.value === "number") ? j.value : 0; })
+      .catch(function(){ return null; });
+  }
+  function hit(key){
+    return fetch(BASE + "/hit/" + NS + "/" + key)
+      .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+      .then(function(j){ return j.value; });
+  }
+
+  function pinta(sim, nao){
+    if (sim === null || nao === null){ $("nSim").textContent = "–"; $("nNao").textContent = "–"; $("total").textContent = "totais indisponíveis"; return; }
+    var tot = sim + nao;
+    $("nSim").textContent = sim;
+    $("nNao").textContent = nao;
+    $("total").textContent = tot + (tot === 1 ? " resposta" : " respostas");
+    var ps = tot ? (sim/tot*100) : 50, pn = tot ? (nao/tot*100) : 50;
+    $("barSim").style.width = ps + "%";
+    $("barNao").style.width = pn + "%";
+  }
+
+  function atualizar(){
+    return Promise.all([getCount("sim"), getCount("nao")]).then(function(a){ pinta(a[0], a[1]); });
+  }
+
+  function jaVotou(){ try { return localStorage.getItem("senac_rsvp_" + NS); } catch(e){ return null; } }
+  function marcarVoto(v){ try { localStorage.setItem("senac_rsvp_" + NS, v); } catch(e){} }
+
+  function mostrarObrigado(v){
+    $("botoes").style.display = "none";
+    $("thanks").style.display = "block";
+    $("tituloVoto").textContent = "Pronto!";
+    $("thanksMsg").textContent = (v === "sim") ? "Você confirmou presença! 🎉" : "Resposta registrada. Obrigado!";
+  }
+
+  function votar(v){
+    $("btnSim").disabled = true; $("btnNao").disabled = true;
+    hit(v).then(function(){
+      marcarVoto(v);
+      mostrarObrigado(v);
+      return atualizar();
+    }).catch(function(){
+      $("err").style.display = "block";
+      $("btnSim").disabled = false; $("btnNao").disabled = false;
+    });
+  }
+
+  $("btnSim").addEventListener("click", function(){ votar("sim"); });
+  $("btnNao").addEventListener("click", function(){ votar("nao"); });
+  $("atualizar").addEventListener("click", atualizar);
+
+  // estado inicial
+  var voto = jaVotou();
+  if (voto){ mostrarObrigado(voto); }
+  atualizar();
+  // acompanha em tempo quase real para quem deixa a página aberta
+  setInterval(atualizar, 20000);
+})();
+</script>
+</body>
+</html>
