@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cápsula · Vibe Coding para Instrutores — Senac RJ</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --orange:#F47114; --orange-2:#FF8A3D; --orange-dark:#C9560B;
+    --navy:#14233F; --navy-2:#1E3358; --ink:#20232A; --soft:#FBF4ED;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --head:"Archivo","Inter",sans-serif;
+  }
+  .reveal{font-family:var(--sans); color:var(--ink); font-size:30px;}
+  .reveal h1,.reveal h2,.reveal h3,.reveal h4{
+    font-family:var(--head); color:var(--navy); font-weight:800;
+    letter-spacing:-.015em; text-transform:none;
+  }
+  .reveal h1{font-size:2.1em; line-height:1.05;}
+  .reveal h2{font-size:1.5em;}
+  .reveal h3{font-size:1.15em; color:var(--orange-dark);}
+  .reveal a{color:var(--orange-dark);}
+  .reveal strong{color:var(--navy);}
+  .reveal em{color:var(--orange-dark); font-style:italic;}
+  .reveal section{text-align:left;}
+  .reveal .center{text-align:center;}
+
+  .kicker{
+    display:inline-block; font-family:var(--head); font-weight:800;
+    font-size:.5em; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:.2em;
+  }
+
+  /* title slide */
+  #title-slide{text-align:center;}
+  #title-slide .logo{
+    background:#fff; display:inline-block; padding:.6rem 1rem; border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.18); margin-bottom:1rem;
+  }
+  #title-slide .logo img{width:300px; max-width:60vw; display:block;}
+  #title-slide .tag{
+    font-family:var(--head); font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    font-size:.5em; color:var(--orange-dark); margin-bottom:.3em;
+  }
+  #title-slide .author{margin-top:1em; font-size:.6em; color:var(--navy-2);}
+
+  /* section divider slides (orange) */
+  .divider{
+    background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
+  }
+  .reveal .divider h1,.reveal .divider h2,.reveal .divider h3,.reveal .divider .kicker,
+  .reveal .divider p, .reveal .divider strong{color:#fff;}
+  .divider .phase-no{
+    font-family:var(--head); font-weight:900; font-size:1.2em; opacity:.55;
+  }
+
+  /* pill / badges */
+  .pill{
+    display:inline-block; background:var(--soft); border:1px solid rgba(244,113,20,.3);
+    border-left:5px solid var(--orange); border-radius:10px;
+    padding:.35em .7em; font-size:.7em; margin:.2em .2em .2em 0; color:var(--navy-2);
+  }
+  .pill b{color:var(--orange-dark); font-family:var(--head);}
+
+  /* two columns */
+  .cols{display:flex; gap:1.4em; align-items:flex-start;}
+  .cols > div{flex:1;}
+
+  /* clock */
+  .clock{
+    position:absolute; top:14px; right:20px; font-family:var(--head); font-weight:800;
+    font-size:.5em; color:var(--orange); letter-spacing:.05em;
+  }
+
+  /* crisp-dm cycle list */
+  .crisp{list-style:none; margin:0; padding:0;}
+  .crisp li{
+    margin:.35em 0; padding:.45em .8em; border-radius:10px; background:#fff;
+    border:1px solid #ECE3DA; border-left:4px solid var(--orange);
+  }
+  .crisp li b{color:var(--navy);}
+  .crisp li.now{background:var(--soft); border-left-color:var(--orange-dark);}
+  .crisp li .mn{float:right; font-size:.7em; color:var(--orange-dark); font-family:var(--head); font-weight:800;}
+
+  .reveal pre{box-shadow:none; width:100%;}
+  .reveal pre code{
+    border-radius:12px; padding:1em 1.1em; font-size:.78em; line-height:1.5;
+    background:var(--navy); color:#f4f4f4; max-height:none;
+  }
+  .prompt{
+    background:var(--navy); color:#fff; border-radius:12px; padding:.8em 1em;
+    font-size:.78em; line-height:1.5; font-style:italic;
+  }
+  .prompt::before{content:"💬 prompt  "; font-style:normal; color:var(--orange-2); font-family:var(--head); font-weight:800; font-size:.8em; letter-spacing:.1em;}
+
+  .reveal ul{margin-left:.4em;}
+  .reveal li{margin:.3em 0;}
+  .small{font-size:.72em; color:#6b6b6b;}
+  .reveal .footer{position:absolute; bottom:12px; left:20px; font-size:.4em; color:#9a9a9a; font-family:var(--head); letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ===== TÍTULO ===== -->
+<section id="title-slide" class="center">
+  <div class="logo"><img src="images/logo-senac-websummit.png" alt="Senac RJ · Web Summit Rio 2026"></div>
+  <div class="tag">Cápsula · 2 horas · formação de instrutores</div>
+  <h1>Vibe Coding para Instrutores</h1>
+  <p style="font-size:.8em; color:var(--navy-2); max-width:18em; margin:.4em auto 0;">
+    Setup básico + um projeto construído <strong>ao vivo</strong>, do problema ao app no ar, usando a metodologia <strong>CRISP-DM</strong>.
+  </p>
+  <p class="author">Vitor Wilher · a partir da curadoria Senac RJ do Web Summit Rio 2026</p>
+</section>
+
+<!-- ===== A PROMESSA ===== -->
+<section>
+  <span class="kicker">Por que esta cápsula</span>
+  <h2>Não usar a IA. <em>Dirigir</em> a IA.</h2>
+  <p>No Web Summit, criar software virou uma conversa com a máquina. O desafio deixou de ser <strong>construir</strong>.</p>
+  <div class="prompt">A pergunta não é mais se conseguimos construir; é se podemos confiar no que foi construído. — Marcelo Echeverria, Replit</div>
+  <p style="margin-top:.6em;">Em 2h, você vai <strong>construir um app de verdade conversando com a IA</strong> — e, mais importante, aprender a <strong>conduzir e avaliar</strong> esse processo com seus alunos.</p>
+  <div class="footer">Cápsula Vibe Coding · Senac RJ</div>
+</section>
+
+<!-- ===== AGENDA ===== -->
+<section>
+  <span class="kicker">Roteiro · 120 min</span>
+  <h2>O que faremos hoje</h2>
+  <ul class="crisp">
+    <li><span class="mn">10 min</span><b>Abertura</b> — o que muda quando a IA constrói</li>
+    <li><span class="mn">20 min</span><b>Setup básico</b> — ambiente, contas e o primeiro "olá, IA"</li>
+    <li class="now"><span class="mn">75 min</span><b>Projeto ao vivo</b> — 6 fases do CRISP-DM, do problema ao deploy</li>
+    <li><span class="mn">15 min</span><b>Didática &amp; fechamento</b> — como levar isso para a sua sala</li>
+  </ul>
+  <p class="small">Você sai com: o app publicado por link + um esboço de atividade para a sua área.</p>
+</section>
+
+<!-- ===== SETUP ===== -->
+<section class="divider center">
+  <span class="kicker">Parte 1</span>
+  <h1>Setup básico</h1>
+  <p>20 minutos · todo mundo no mesmo ponto de partida</p>
+</section>
+
+<section>
+  <span class="clock">⏱ 20 min</span>
+  <span class="kicker">Setup</span>
+  <h2>Três contas, nenhuma instalação</h2>
+  <div class="cols">
+    <div>
+      <h3>O que abrir</h3>
+      <span class="pill"><b>Replit</b> · onde o app vive e roda</span>
+      <span class="pill"><b>Claude</b> · a IA que conversa e constrói</span>
+      <span class="pill"><b>Navegador</b> · só isso, nada local</span>
+    </div>
+    <div>
+      <h3>Por que assim</h3>
+      <ul>
+        <li>Roda em qualquer máquina — ideal para turma mista.</li>
+        <li>Sem "deu erro na instalação" tomando os 20 min.</li>
+        <li>O aluno reproduz em casa no mesmo ambiente.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">Cápsula Vibe Coding · Senac RJ</div>
+</section>
+
+<section>
+  <span class="clock">⏱ 20 min</span>
+  <span class="kicker">Setup</span>
+  <h2>O primeiro "olá, IA"</h2>
+  <p>Antes do projeto, um aquecimento de 1 minuto para sentir o vibe coding:</p>
+  <div class="prompt">Crie uma página simples que mostre "Bem-vindos à cápsula do Senac" com o fundo na cor laranja.</div>
+  <p style="margin-top:.6em;">A IA escreve, a página aparece. <strong>É isso que vamos fazer — só que com método.</strong></p>
+  <p class="pill" style="border-left-color:var(--orange-dark);"><b>Regra de ouro:</b> a IA executa o que você pede, não o que você precisa. O método entra agora.</p>
+</section>
+
+<!-- ===== CRISP-DM INTRO ===== -->
+<section class="divider center">
+  <span class="kicker">Parte 2 · Projeto ao vivo</span>
+  <h1>CRISP-DM</h1>
+  <p>O método que transforma "mexer na IA" em <strong>projeto</strong></p>
+</section>
+
+<section>
+  <span class="kicker">Visão geral</span>
+  <h2>Seis fases — e o que faremos em cada uma</h2>
+  <ul class="crisp">
+    <li><span class="mn">10'</span><b>1. Entendimento do negócio</b> — qual problema real estamos resolvendo?</li>
+    <li><span class="mn">10'</span><b>2. Entendimento dos dados</b> — o que temos em mãos?</li>
+    <li><span class="mn">10'</span><b>3. Preparação dos dados</b> — limpar e organizar</li>
+    <li><span class="mn">20'</span><b>4. Modelagem</b> — <em>vibe coding</em>: construir o app com a IA</li>
+    <li><span class="mn">15'</span><b>5. Avaliação</b> — funciona? dá pra confiar?</li>
+    <li><span class="mn">10'</span><b>6. Implantação</b> — publicar e compartilhar</li>
+  </ul>
+  <p class="small">Projeto de hoje: <strong>Termômetro de Feedback</strong> — um app que lê avaliações de alunos e classifica o sentimento (positivo / neutro / negativo).</p>
+</section>
+
+<!-- FASE 1 -->
+<section>
+  <span class="clock">⏱ 10 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">1</span> · Entendimento do negócio</span>
+  <h2>Qual é a dor — antes de qualquer código</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Avaliações de alunos chegam em <strong>texto livre</strong> e ninguém lê tudo.</li>
+        <li>Sinais de insatisfação se perdem — e viram <strong>evasão</strong>.</li>
+        <li>Meta: ler o humor da turma <strong>cedo</strong> para agir a tempo.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="prompt">No Web Summit, a Principia mostrou: cruzar dados para antecipar a evasão a reduziu em 9 pontos. Mas dado só vira valor quando vira ação.</div>
+    </div>
+  </div>
+  <p class="pill"><b>Lição para o aluno:</b> o projeto começa na pergunta, não na ferramenta.</p>
+  <div class="footer">Termômetro de Feedback · Fase 1</div>
+</section>
+
+<!-- FASE 2 -->
+<section>
+  <span class="clock">⏱ 10 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">2</span> · Entendimento dos dados</span>
+  <h2>O que temos em mãos</h2>
+  <p>Uma planilha simples de avaliações reais (anonimizadas) — uma frase por linha:</p>
+  <pre><code>"O professor explica muito bem, adorei as aulas práticas."
+"Conteúdo bom, mas a plataforma travou várias vezes."
+"Não entendi o que era pra fazer no trabalho final."
+"Melhor curso que já fiz no Senac!"</code></pre>
+  <ul>
+    <li>Olhamos juntos: quantas linhas? que tom predomina? há ironia, gírias?</li>
+    <li><strong>A IA também precisa "entender" o dado</strong> — vamos pedir a ela que descreva a planilha.</li>
+  </ul>
+</section>
+
+<!-- FASE 3 -->
+<section>
+  <span class="clock">⏱ 10 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">3</span> · Preparação dos dados</span>
+  <h2>Limpar e organizar — com a IA fazendo o braçal</h2>
+  <div class="prompt">Recebi esta planilha de avaliações. Padronize: remova linhas vazias, tire espaços extras e me devolva uma coluna só com o texto da avaliação, pronta para classificar.</div>
+  <ul>
+    <li>A IA escreve o tratamento; <strong>nós conferimos o resultado</strong>.</li>
+    <li>Discussão: o que NÃO mandar para a IA? (dados pessoais, nomes) → <strong>privacidade</strong>.</li>
+  </ul>
+  <p class="pill" style="border-left-color:var(--orange-dark);"><b>Confiança em cena:</b> dado limpo e sem informação sensível é parte da governança.</p>
+</section>
+
+<!-- FASE 4 -->
+<section>
+  <span class="clock">⏱ 20 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">4</span> · Modelagem = VIBE CODING</span>
+  <h2>Construir o app conversando</h2>
+  <p>O coração da cápsula. Pedimos o app inteiro à IA, em linguagem natural:</p>
+  <div class="prompt">Crie um app web no Replit: o usuário cola avaliações (uma por linha), o app usa IA para classificar cada uma como Positivo, Neutro ou Negativo e mostra um resumo com a contagem de cada tipo. Faça uma interface simples e com a identidade visual laranja.</div>
+  <ul>
+    <li>A IA gera código, interface e a chamada de classificação. Rodamos ali mesmo.</li>
+    <li>Iteramos por conversa: <em>"adicione um gráfico"</em>, <em>"mostre as 3 frases mais negativas"</em>.</li>
+  </ul>
+  <p class="small">Aqui o instrutor vê, na prática, o deslocamento: de quem escreve código para quem <strong>dirige</strong> a construção.</p>
+</section>
+
+<!-- FASE 5 -->
+<section>
+  <span class="clock">⏱ 15 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">5</span> · Avaliação</span>
+  <h2>Funciona? Dá para confiar?</h2>
+  <div class="cols">
+    <div>
+      <h3>Testamos de propósito</h3>
+      <ul>
+        <li>Frases com ironia, gíria, erro de digitação.</li>
+        <li>A IA errou alguma? <strong>Onde e por quê?</strong></li>
+        <li>O que acontece se mandar uma frase sem sentido?</li>
+      </ul>
+    </div>
+    <div>
+      <div class="prompt">Quem testa, valida e acompanha a IA antes que ela chegue a milhões? — Juan Pablo, Zapia</div>
+    </div>
+  </div>
+  <p class="pill" style="border-left-color:var(--orange-dark);"><b>Esta é a fase que separa um curso sério de um tutorial:</b> avaliar o resultado é o trabalho humano que a máquina não faz.</p>
+</section>
+
+<!-- FASE 6 -->
+<section>
+  <span class="clock">⏱ 10 min</span>
+  <span class="kicker"><span class="phase-no" style="color:var(--orange);opacity:1;">6</span> · Implantação</span>
+  <h2>Colocar no ar e compartilhar</h2>
+  <ul>
+    <li>Publicamos no Replit → um <strong>link clicável</strong> que qualquer um abre.</li>
+    <li>Conversa sobre o "depois do deploy": chaves de API, custo, separar teste de produção.</li>
+    <li>O app deixa de ser demonstração e vira <strong>algo que existe no mundo</strong>.</li>
+  </ul>
+  <div class="prompt">Prepare este app para ser publicado: explique onde guardar a chave de API com segurança e o que NÃO deve ficar exposto.</div>
+  <div class="footer">Termômetro de Feedback · no ar 🎉</div>
+</section>
+
+<!-- ===== DIDÁTICA ===== -->
+<section class="divider center">
+  <span class="kicker">Parte 3</span>
+  <h1>Da cápsula para a sua sala</h1>
+  <p>15 minutos</p>
+</section>
+
+<section>
+  <span class="clock">⏱ 15 min</span>
+  <span class="kicker">Didática</span>
+  <h2>Como ensinar isto — não só a ferramenta</h2>
+  <div class="cols">
+    <div>
+      <h3>O que avaliar no aluno</h3>
+      <ul>
+        <li>A <strong>defesa crítica</strong> do resultado da IA — não o "acabamento".</li>
+        <li>A qualidade da pergunta (fase 1), não só do app (fase 4).</li>
+        <li>Se ele percebeu onde a IA <strong>não</strong> é confiável.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Adapte o projeto</h3>
+      <span class="pill">Moda → classificar tendências</span>
+      <span class="pill">Gestão → triar reclamações</span>
+      <span class="pill">Turismo → avaliar reviews de hotel</span>
+      <span class="pill">Saúde → organizar relatos</span>
+    </div>
+  </div>
+  <p class="pill" style="border-left-color:var(--orange-dark);"><b>Letramento do séc. 21:</b> aprender, desaprender e reaprender (R/GA).</p>
+</section>
+
+<section class="center">
+  <span class="kicker">Sua vez</span>
+  <h2>Esboce em uma frase</h2>
+  <p style="max-width:20em; margin:0 auto;">Qual <strong>projeto via CRISP-DM</strong> você construiria com seus alunos, na <strong>sua área</strong>, usando vibe coding?</p>
+  <hr style="height:4px;width:64px;background:var(--orange);border:0;border-radius:4px;margin:1.4rem auto;">
+  <p class="small">A tecnologia democratiza o acesso; o diferencial segue sendo a capacidade humana de fazer boas escolhas.</p>
+  <p class="author" style="font-size:.6em;color:var(--navy-2);margin-top:1.2em;">Vitor Wilher · Cápsula Vibe Coding para Instrutores · Senac RJ</p>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    width: 1100,
+    height: 720,
+    margin: 0.06
+  });
+</script>
+</body>
+</html>

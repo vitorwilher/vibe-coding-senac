@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termômetro de Feedback — Classificador de sentimento · Senac RJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F47114; --orange-2:#FF8A3D; --orange-dark:#C9560B;
+    --navy:#14233F; --navy-2:#1E3358; --ink:#20232A; --soft:#FBF4ED;
+    --pos:#1F9D5B; --neg:#D6453D; --neu:#9A8C7A;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --head:"Archivo","Inter",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:var(--sans); color:var(--ink); background:#fff; line-height:1.6; margin:0;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 1rem 4rem;}
+  h1,h2,h3{font-family:var(--head); color:var(--navy); letter-spacing:-.015em; margin:0;}
+  a{color:var(--orange-dark);}
+
+  .hero{
+    background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
+    color:#fff; text-align:center; padding:3rem 1.5rem 2.6rem; border-radius:0 0 28px 28px;
+    box-shadow:0 16px 36px rgba(20,35,63,.18);
+  }
+  .hero .logo{background:#fff; display:inline-block; padding:.7rem 1.05rem; border-radius:14px; box-shadow:0 8px 22px rgba(0,0,0,.18); margin-bottom:1.1rem;}
+  .hero .logo img{width:230px; max-width:62vw; display:block;}
+  .hero .tag{font-family:var(--head); font-weight:700; letter-spacing:.15em; text-transform:uppercase; font-size:.68rem; opacity:.92; margin-bottom:.5rem;}
+  .hero h1{color:#fff; font-size:2.4rem; line-height:1.06;}
+  .hero p{max-width:560px; margin:.6rem auto 0; font-size:1.02rem; opacity:.96;}
+
+  .card{background:#fff; border:1px solid #ECE3DA; border-radius:16px; padding:1.3rem 1.4rem; margin-top:1.4rem; box-shadow:0 4px 16px rgba(20,35,63,.06);}
+  .card h2{font-size:1.15rem; color:var(--orange-dark); margin-bottom:.2rem;}
+  .card .hint{font-size:.85rem; color:#6b6b6b; margin:.1rem 0 .8rem;}
+
+  textarea{width:100%; min-height:150px; resize:vertical; font-family:var(--sans); font-size:.98rem; line-height:1.5; padding:.8rem .9rem; border:1px solid #d9cfc4; border-radius:12px; background:#fffdfb;}
+  textarea:focus{outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(244,113,20,.15);}
+
+  .row{display:flex; gap:.7rem; flex-wrap:wrap; align-items:center; margin-top:.9rem;}
+  button{font-family:var(--head); font-weight:800; letter-spacing:.02em; border:0; border-radius:30px; padding:.7rem 1.5rem; cursor:pointer; font-size:.98rem;}
+  .btn-primary{background:var(--orange); color:#fff; box-shadow:0 8px 20px rgba(244,113,20,.32);}
+  .btn-primary:disabled{opacity:.55; cursor:not-allowed; box-shadow:none;}
+  .btn-ghost{background:#fff; color:var(--orange-dark); border:1.5px solid var(--orange);}
+  .btn-link{background:none; color:#6b6b6b; padding:.5rem .2rem; font-family:var(--sans); font-weight:600; text-decoration:underline;}
+
+  .modepick{display:inline-flex; background:var(--soft); border:1px solid rgba(244,113,20,.3); border-radius:30px; padding:.2rem; gap:.2rem;}
+  .modepick button{padding:.45rem 1rem; border-radius:24px; font-size:.85rem; background:transparent; color:var(--navy-2);}
+  .modepick button.on{background:var(--orange); color:#fff;}
+
+  .settings{margin-top:.8rem; padding:.9rem 1rem; background:var(--soft); border-radius:12px; border-left:5px solid var(--orange); font-size:.9rem;}
+  .settings input{width:100%; margin-top:.45rem; padding:.6rem .7rem; border:1px solid #d9cfc4; border-radius:10px; font-family:var(--sans); font-size:.9rem;}
+  .settings .note{font-size:.78rem; color:#6b6b6b; margin-top:.45rem;}
+
+  .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; margin-bottom:1rem;}
+  .pill{border-radius:14px; padding:.9rem; text-align:center; color:#fff;}
+  .pill .n{font-family:var(--head); font-weight:900; font-size:1.9rem; line-height:1;}
+  .pill .l{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; opacity:.95; margin-top:.25rem;}
+  .pill.pos{background:var(--pos);} .pill.neg{background:var(--neg);} .pill.neu{background:var(--neu);}
+
+  .bar{display:flex; height:14px; border-radius:8px; overflow:hidden; margin-bottom:1rem; background:#eee;}
+  .bar i{display:block; height:100%;}
+
+  ul.results{list-style:none; margin:0; padding:0;}
+  ul.results li{display:flex; gap:.7rem; align-items:flex-start; padding:.7rem .2rem; border-bottom:1px solid #f0eae2;}
+  .badge{flex:0 0 auto; font-family:var(--head); font-weight:800; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:#fff; padding:.18rem .55rem; border-radius:20px; margin-top:.1rem;}
+  .badge.pos{background:var(--pos);} .badge.neg{background:var(--neg);} .badge.neu{background:var(--neu);}
+  .results .txt{flex:1;}
+  .results .why{display:block; font-size:.8rem; color:#6b6b6b; margin-top:.15rem;}
+
+  .status{font-size:.9rem; margin-top:.8rem; min-height:1.2em;}
+  .status.err{color:var(--neg); font-weight:600;}
+  .crisp{margin-top:2rem; background:var(--navy); color:#fff; border-radius:16px; padding:1.4rem 1.5rem;}
+  .crisp h2{color:#fff;}
+  .crisp ol{margin:.6rem 0 0; padding-left:1.2rem;}
+  .crisp li{margin:.3rem 0; font-size:.92rem;}
+  .crisp b{color:var(--orange-2);}
+  footer{text-align:center; color:#6b6b6b; font-size:.85rem; margin-top:2rem;}
+  footer a{font-weight:600;}
+  .demoflag{display:inline-block; background:rgba(244,113,20,.14); color:var(--orange-dark); font-weight:700; font-size:.74rem; padding:.15rem .6rem; border-radius:20px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo"><img src="images/logo-senac-websummit.png" alt="Senac RJ · Web Summit Rio 2026"></div>
+  <div class="tag">Cápsula Vibe Coding · projeto ao vivo</div>
+  <h1>Termômetro de Feedback</h1>
+  <p>Cole avaliações de alunos — uma por linha — e veja o sentimento de cada uma, classificado por IA. Construído conversando com a máquina, à la <em>vibe coding</em>.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>1 · Cole as avaliações</h2>
+    <p class="hint">Uma avaliação por linha. Já deixei alguns exemplos — troque pelos seus.</p>
+    <textarea id="entrada">O professor explica muito bem, adorei as aulas práticas.
+Conteúdo bom, mas a plataforma travou várias vezes.
+Não entendi o que era pra fazer no trabalho final.
+Melhor curso que já fiz no Senac!
+A carga horária foi ok, nada demais.
+Demorou pra responder minhas dúvidas, fiquei frustrado.</textarea>
+
+    <div class="row">
+      <div class="modepick" id="modepick">
+        <button data-mode="demo" class="on">Modo demo (léxico)</button>
+        <button data-mode="ia">IA (Claude)</button>
+      </div>
+      <button class="btn-primary" id="classificar">Classificar →</button>
+      <button class="btn-link" id="limpar">limpar</button>
+    </div>
+
+    <div class="settings" id="settings" style="display:none;">
+      <strong>Sua chave da API do Claude</strong> — fica só no seu navegador (localStorage), nunca é enviada para lugar nenhum além da própria API da Anthropic.
+      <input type="password" id="apikey" placeholder="sk-ant-..." autocomplete="off">
+      <div class="note">Pegue uma chave em <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>. A página chama a API direto do navegador (com o cabeçalho <code>anthropic-dangerous-direct-browser-access</code>) — por isso a chave fica exposta no seu lado; use uma chave de teste, não a de produção.</div>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card" id="resultado" style="display:none;">
+    <h2>2 · Resultado <span id="modoUsado" class="demoflag" style="display:none;"></span></h2>
+    <div class="summary" id="summary"></div>
+    <div class="bar" id="bar"></div>
+    <ul class="results" id="lista"></ul>
+  </div>
+
+  <div class="crisp">
+    <h2>Por que isso é um projeto, e não só um app</h2>
+    <p style="opacity:.92; font-size:.92rem; margin:.4rem 0 0;">O Termômetro de Feedback é o exemplo prático da cápsula, construído seguindo o método <b>CRISP-DM</b>:</p>
+    <ol>
+      <li><b>Entendimento do negócio</b> — ler o humor da turma cedo para agir antes da evasão.</li>
+      <li><b>Entendimento dos dados</b> — avaliações em texto livre, uma por linha.</li>
+      <li><b>Preparação</b> — limpar e tirar dados sensíveis antes de classificar.</li>
+      <li><b>Modelagem</b> — o <i>vibe coding</i>: pedir o app à IA e classificar com ela.</li>
+      <li><b>Avaliação</b> — testar com ironia e gíria: onde a IA erra? (compare os dois modos!)</li>
+      <li><b>Implantação</b> — publicar no ar — é esta página.</li>
+    </ol>
+    <p style="opacity:.92; font-size:.9rem; margin:.9rem 0 0;">▶ Slides da cápsula: <a href="slides.html" style="color:var(--orange-2);">abrir apresentação</a></p>
+  </div>
+
+  <footer>
+    <p>Projeto da <strong>Cápsula Vibe Coding para Instrutores</strong> · Vitor Wilher, a partir da curadoria Senac RJ do Web Summit Rio 2026.<br>
+    O <strong>modo demo</strong> usa um léxico simples (offline) — proposital: serve para mostrar onde regras fixas falham e por que se usa uma IA.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var MODEL = "claude-opus-4-8";
+  var modo = "demo";
+  var $ = function(id){ return document.getElementById(id); };
+
+  // restaurar chave salva
+  try { $("apikey").value = localStorage.getItem("senac_claude_key") || ""; } catch(e){}
+  $("apikey").addEventListener("input", function(){
+    try { localStorage.setItem("senac_claude_key", $("apikey").value.trim()); } catch(e){}
+  });
+
+  // seletor de modo
+  Array.prototype.forEach.call($("modepick").children, function(b){
+    b.addEventListener("click", function(){
+      modo = b.getAttribute("data-mode");
+      Array.prototype.forEach.call($("modepick").children, function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      $("settings").style.display = (modo === "ia") ? "block" : "none";
+      $("status").textContent = "";
+    });
+  });
+
+  $("limpar").addEventListener("click", function(){
+    $("entrada").value = "";
+    $("resultado").style.display = "none";
+  });
+
+  function linhas(){
+    return $("entrada").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  // ---------- Modo demo: léxico simples PT-BR ----------
+  var POS = ["bom","boa","ótimo","otimo","ótima","excelente","adorei","adoro","amei","gostei","melhor","incrível","incrivel","maravilhoso","perfeito","recomendo","top","claro","prático","pratico","didático","didatico","atencioso","rápido","rapido","gostoso","sensacional"];
+  var NEG = ["ruim","péssimo","pessimo","horrível","horrivel","odiei","detestei","pior","travou","travando","lento","demorou","demora","frustrado","frustrante","confuso","difícil","dificil","não entendi","nao entendi","problema","reclamação","reclamacao","chato","fraco","decepção","decepcao","caro"];
+  function classificaLexico(t){
+    var s = t.toLowerCase(), p = 0, n = 0;
+    POS.forEach(function(w){ if(s.indexOf(w) >= 0) p++; });
+    NEG.forEach(function(w){ if(s.indexOf(w) >= 0) n++; });
+    if (p > n) return { sentimento:"Positivo", motivo:"palavras positivas detectadas" };
+    if (n > p) return { sentimento:"Negativo", motivo:"palavras negativas detectadas" };
+    return { sentimento:"Neutro", motivo:"sem sinal claro no léxico" };
+  }
+
+  // ---------- Modo IA: chamada direta ao Claude ----------
+  function classificaIA(lista, chave){
+    var prompt =
+      "Você é um classificador de sentimento de avaliações de alunos de cursos do Senac (português do Brasil). " +
+      "Para CADA avaliação abaixo, classifique como \"Positivo\", \"Neutro\" ou \"Negativo\", considerando ironia e gírias. " +
+      "Responda APENAS com JSON válido, sem nenhum texto fora do JSON, no formato: " +
+      "{\"resultados\":[{\"sentimento\":\"Positivo|Neutro|Negativo\",\"motivo\":\"até 8 palavras\"}]} " +
+      "na MESMA ordem das avaliações.\n\nAvaliações:\n" +
+      lista.map(function(t,i){ return (i+1) + ". " + t; }).join("\n");
+
+    return fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": chave,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1500,
+        messages: [{ role: "user", content: prompt }]
+      })
+    }).then(function(r){
+      return r.json().then(function(data){
+        if (!r.ok) {
+          var msg = (data && data.error && data.error.message) ? data.error.message : ("Erro HTTP " + r.status);
+          throw new Error(msg);
+        }
+        var texto = (data.content || []).map(function(b){ return b.text || ""; }).join("");
+        var jstart = texto.indexOf("{"), jend = texto.lastIndexOf("}");
+        var parsed = JSON.parse(texto.slice(jstart, jend + 1));
+        return parsed.resultados;
+      });
+    });
+  }
+
+  function norm(s){
+    s = (s || "").toLowerCase();
+    if (s.indexOf("pos") === 0) return "Positivo";
+    if (s.indexOf("neg") === 0) return "Negativo";
+    return "Neutro";
+  }
+  function cls(s){ return s === "Positivo" ? "pos" : (s === "Negativo" ? "neg" : "neu"); }
+
+  function render(itens){
+    var c = { Positivo:0, Neutro:0, Negativo:0 };
+    itens.forEach(function(x){ c[x.sentimento] = (c[x.sentimento]||0) + 1; });
+    var total = itens.length || 1;
+
+    $("summary").innerHTML =
+      '<div class="pill pos"><div class="n">'+c.Positivo+'</div><div class="l">Positivo</div></div>' +
+      '<div class="pill neu"><div class="n">'+c.Neutro+'</div><div class="l">Neutro</div></div>' +
+      '<div class="pill neg"><div class="n">'+c.Negativo+'</div><div class="l">Negativo</div></div>';
+
+    $("bar").innerHTML =
+      '<i style="width:'+(c.Positivo/total*100)+'%;background:var(--pos)"></i>' +
+      '<i style="width:'+(c.Neutro/total*100)+'%;background:var(--neu)"></i>' +
+      '<i style="width:'+(c.Negativo/total*100)+'%;background:var(--neg)"></i>';
+
+    $("lista").innerHTML = itens.map(function(x){
+      return '<li><span class="badge '+cls(x.sentimento)+'">'+x.sentimento+'</span>' +
+             '<span class="txt">'+ x.texto.replace(/</g,"&lt;") +
+             (x.motivo ? '<span class="why">'+ x.motivo.replace(/</g,"&lt;") +'</span>' : '') +
+             '</span></li>';
+    }).join("");
+
+    var flag = $("modoUsado");
+    flag.style.display = "inline-block";
+    flag.textContent = (modo === "ia") ? "via Claude" : "modo demo (léxico)";
+    $("resultado").style.display = "block";
+  }
+
+  $("classificar").addEventListener("click", function(){
+    var lista = linhas();
+    if (!lista.length){ $("status").className = "status err"; $("status").textContent = "Cole pelo menos uma avaliação."; return; }
+
+    if (modo === "demo"){
+      $("status").className = "status"; $("status").textContent = "";
+      render(lista.map(function(t){ var r = classificaLexico(t); return { texto:t, sentimento:r.sentimento, motivo:r.motivo }; }));
+      return;
+    }
+
+    // modo IA
+    var chave = ($("apikey").value || "").trim();
+    if (!chave){ $("status").className = "status err"; $("status").textContent = "Cole sua chave da API do Claude para usar o modo IA."; return; }
+
+    var btn = $("classificar"); btn.disabled = true;
+    $("status").className = "status"; $("status").textContent = "Consultando o Claude…";
+    classificaIA(lista, chave).then(function(res){
+      if (!Array.isArray(res)) throw new Error("Resposta inesperada da IA.");
+      render(lista.map(function(t,i){
+        var r = res[i] || {};
+        return { texto:t, sentimento: norm(r.sentimento), motivo: r.motivo || "" };
+      }));
+      $("status").textContent = "";
+    }).catch(function(err){
+      $("status").className = "status err";
+      $("status").textContent = "Falhou: " + err.message;
+    }).then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
